@@ -1,0 +1,31 @@
+{
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "title": "Australia Annual Temperature Anomaly (1910–2025)",
+    "width": 700,
+    "height": 300,
+    "data": {
+        "url": "data/australia_temp_anomaly.csv"
+    },
+    "mark": {
+        "type": "bar"
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+        },
+        "y": {
+            "field": "anomaly",
+            "type": "quantitative",
+            "title": "Temperature Anomaly (°C)"
+        },
+        "color": {
+            "condition": {
+                "test": "datum.anomaly > 0",
+                "value": "#d73027"
+            },
+            "value": "#4575b4"
+        }
+    }
+}
